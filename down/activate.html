@@ -1,0 +1,90 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<meta http-equiv="Content-Type" content="textml; charset=utf-8" />
+<head id="Head1">
+<title>
+	闲来玩
+</title>
+<link rel="shortcut icon" href="phonedown/favicon.png" />
+    <script src="phonedown/jquery-1.8.3.min.js" type="text/javascript"></script>
+
+    <style type="text/css">
+       
+       body,div,img{ margin:0; padding:0; }
+       
+    </style>
+
+    <script type="text/javascript">
+
+       
+      function activate(){
+            var _input =  document.getElementById("input")//获取输入框元素
+            var inputValue = _input.value;
+            if (!inputValue) {
+                  inputValue = 0;
+            }
+            // alert(x.value);
+            var httpRequest = new XMLHttpRequest();//第一步：建立所需的对象
+            httpRequest.open('GET', 'http://101.133.174.25:39004/index.php/welcome/activite?showUserId='+inputValue, true);//第二步：打开连接  将请求参数写在url中  ps:"./Ptest.php?name=test&nameone=testone"
+            httpRequest.send();//第三步：发送请求  将请求参数写在URL中
+            /**
+             * 获取数据后的处理程序
+             */
+            httpRequest.onreadystatechange = function () {
+                  if (httpRequest.readyState == 4 && httpRequest.status == 200) {
+                        var json = httpRequest.responseText;//获取到json字符串，还需解析
+                        // console.log(json);
+                        var a = json.indexOf("success");
+                        console.log(a);
+                        if (a == 1) {
+                              document.getElementById("myFrom").style.display = "none";
+                              document.getElementById("myText").style.display = "block";
+                        } else {
+                              alert('ID不存在，请确认ID是否输入有误');
+                        }
+                        
+                  }
+            };
+
+
+            
+      }
+    </script>
+
+</head>
+<body>
+    <!-- <form method="post" action="./Download?winzoom=1" id="frmUserPerfect"> -->
+<div class="aspNetHidden">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwULLTE0MDkxNzYwNDNkZKv8hJ8ZyomrSuBMg8rxDZTdQuDmWMyWVT6ymJyc+p82" />
+</div>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="AB0D55CA" />
+</div>
+    <div style=" width:100%; height:auto;">
+        <div style=" width:100%; height:auto; position:absolute;">
+          
+
+          
+          <img src="phonedown/img.jpg"  style=" width:100%;"/>
+
+          
+          <div id="myFrom" style="width: 60%; position: absolute; top: 35%; left: 20%;">
+            <input style="width: 50%;height:50px; font-size:30px; margin-top:60px;margin-left:20%;" id="input"  type="text"  placeholder="请输入您要激活的六位数ID"></input>
+            <button onclick="activate()" style="background-color: #4CAF50;border: none;color: white;padding: 7px 32px;text-align: center;text-decoration: none;font-size:30px; " >激活</button>
+          </div>
+          <div id="myText" style="width: 60%; position: absolute; top: 35%; left: 20%;font-size:40px;display: none;text-align: center;">
+                  激活成功,请重新登入游戏
+            </div>
+          
+
+<p> &nbsp; &nbsp; </p>
+        </div>
+    </div>
+    <!-- </form> -->
+</body>
+</html>
+
